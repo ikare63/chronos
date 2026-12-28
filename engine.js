@@ -31,7 +31,7 @@ function birthRange(death,age,tolerance=0){if(!Number.isInteger(age)||age<0||age
 function latest(a){let y=d.y-a,m=d.m,day=Math.min(d.d,dim(y,m));if(d.d===dim(d.y,m)&&m===2)day=dim(y,m);return jdn({y,m,d:day})}
 return {earliest:latest(max+1)+1,latest:latest(min),min,max}}
 function easter(y,cal){if(!Number.isInteger(y)||y<326||y>9999)throw Error('Année entre 326 et 9999 pour le comput pascal.');if(cal==='j'){let a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7;return jdn({y,m:floor((d+e+114)/31),d:(d+e+114)%31+1},'j')}let a=y%19,b=floor(y/100),c=y%100,d=floor(b/4),e=b%4,f=floor((b+8)/25),g=floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=floor((a+11*h+22*l)/451),v=h+l-7*m+114;return jdn({y,m:floor(v/31),d:v%31+1})}
-function styleCandidates(d,style,cal){if(cal==='fr')throw Error('Choisissez explicitement le calendrier de l’acte.');if(d.y<1||d.y>9998)throw Error('Année entre 1 et 9998.');if(style==='paques'){let years=[d.y,d.y+1],start=easter(d.y,cal),end=easter(d.y+1,cal);return years.map(y=>({...d,y})).filter(x=>valid(x,cal)).map(x=>({date:x,n:jdn(x,cal)})).filter(x=>x.n>=start&&x.n<end)}let y=d.y;if(style==='noel'&&d.m===12&&d.d>=25)y--;if(style==='florence'&&(d.m<3||d.m===3&&d.d<25))y++;if(style==='pise'&&(d.m>3||d.m===3&&d.d>=25))y--;let x={...d,y};if(!valid(x,cal))throw Error('Date non valide après correction du millésime.');return [{date:x,n:jdn(x,cal)}]}
+function styleCandidates(d,style,cal){if(cal==='fr')throw Error('Choisissez explicitement le calendrier de l’acte.');if(d.y<1||d.y>9998)throw Error('Année entre 1 et 9998.');if(style==='paques'){let years=[d.y,d.y+1],start=easter(d.y,cal),end=easter(d.y+1,cal);return years.map(y=>({...d,y})).filter(x=>valid(x,cal)).map(x=>({date:x,n:jdn(x,cal)})).filter(x=>x.n>=start&&x.n<end)}let y=d.y;if(style==='noel'&&d.m===12&&d.d>=25)y--;if(style==='florence'&&(d.m<3||d.m===3&&d.d<25))y++;if(style==='pise'&&(d.m>3||d.m===3&&d.d>=25))y--;if(style==='venise'&&d.m<3)y++;if(style==='avril'&&d.m<4)y++;let x={...d,y};if(!valid(x,cal))throw Error('Date non valide après correction du millésime.');return [{date:x,n:jdn(x,cal)}]}
 /* Valeurs du mois dans le calendrier choisi ; le saut français de 1582 est réel. */
 function monthEntries(y,m,cal='fr'){
  if(!Number.isInteger(y)||y<1||y>9999||!Number.isInteger(m)||m<1||m>12||!['fr','g','j'].includes(cal))throw Error('Mois ou année invalide.');
@@ -44,4 +44,44 @@ function monthEntries(y,m,cal='fr'){
  }
  return a;
 }
-if(typeof module!=='undefined')module.exports={MONTHS,REP,ROMAN,DAYS,DEC,COMP,leap,dim,valid,jdn,fromJdn,parseDate,dateText,dateShort,civilToJdn,fromFrance,repStart,repToJdn,toRep,repText,weekday,addMonths,elapsed,birthRange,easter,styleCandidates,monthEntries,START,STOP};
+/* Aides à la lecture : transcription explicite, sans deviner le contexte historique. */
+function romanNumber(raw){
+ const s=String(raw).trim().toUpperCase();
+ if(!/^[MDCLXVI]+$/.test(s)||!/^M{0,3}(CM|CD|D?C{0,4})(XC|XL|L?X{0,4})(IX|IV|V?I{0,4})$/.test(s))throw Error('Nombre romain non reconnu. Utilisez une transcription comme MDCLII ou MDCLIIII.');
+ const values={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+ return [...s].reduce((n,c,i)=>n+(values[c]<(values[s[i+1]]||0)?-values[c]:values[c]),0);
+}
+function historicDate(raw){
+ const s=String(raw).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\./g,' ').replace(/\s+/g,' ').trim();
+ if(/^[mdclxvi]+$/.test(s))return {number:romanNumber(s)};
+ if(/^\d{1,4}$/.test(s))return {number:+s};
+ try{return {date:parseDate(raw)}}catch{}
+ const m=s.match(/^(\d{1,2})(?:er|e)?[\s\/\-]+(\d{1,2}|[a-z0-9]+)[\s\/\-]+(?:de l['’]an |an )?(\d{1,4}|[mdclxvi]+)$/);
+ if(!m)throw Error('Saisissez par exemple 15 7bre MDCLII, 15/09/1652 ou MDCLII seul.');
+ const monthAliases={'7bre':9,'8bre':10,'9bre':11,'10bre':12,xbre:12,jvier:1,fvrier:2,janv:1,fevr:2,sept:9,oct:10,nov:11,dec:12};
+ const months=MONTHS.map(v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+ const month=monthAliases[m[2]]??(/^\d+$/.test(m[2])?+m[2]:months.indexOf(m[2])+1);
+ if(month<1||month>12)throw Error('Mois non reconnu.');
+ const year=/^\d+$/.test(m[3])?+m[3]:romanNumber(m[3]);
+ return {date:{d:+m[1],m:month,y:year}};
+}
+function relativeDay(n,mode,value,cal){
+ if(mode==='days'){const v=Number(value);if(!String(value).trim()||!Number.isInteger(v)||Math.abs(v)>365000)throw Error('Indiquez un nombre entier de jours (±365 000).');return n+v}
+ if(/^(prev|next)-[0-6]$/.test(mode)){
+  const [dir,k]=mode.split('-');const current=mod(n,7);
+  return dir==='prev'?n-(mod(current-Number(k),7)||7):n+(mod(Number(k)-current,7)||7);
+ }
+ if(mode==='previous-month'||mode==='next-month'){
+  const d=cal==='fr'?fromFrance(n):fromJdn(n,cal),next=addMonths(d,mode==='previous-month'?-1:1,cal==='j'?'j':'g');
+  const day=Number(value);if(!String(value).trim()||!Number.isInteger(day))throw Error('Indiquez le jour du mois.');
+  return civilToJdn({...next,d:day},cal);
+ }
+ throw Error('Décalage non reconnu.');
+}
+function overlapDates(a,b,c,d){
+ if(a>b||c>d)throw Error('Chaque période doit être saisie dans l’ordre chronologique.');
+ const start=Math.max(a,c),end=Math.min(b,d);
+ return start<=end?{start,end,days:end-start+1}:null;
+}
+
+if(typeof module!=='undefined')module.exports={MONTHS,REP,ROMAN,DAYS,DEC,COMP,leap,dim,valid,jdn,fromJdn,parseDate,dateText,dateShort,civilToJdn,fromFrance,repStart,repToJdn,toRep,repText,weekday,addMonths,elapsed,birthRange,easter,styleCandidates,monthEntries,romanNumber,historicDate,relativeDay,overlapDates,START,STOP};

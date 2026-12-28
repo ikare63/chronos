@@ -141,3 +141,67 @@ html[data-theme="dark"] {
  .entry{border-bottom-color:var(--nb-divider)}
  @media(max-width:700px){.sidebar{border-right:0;border-bottom:2px solid var(--nb-line)}.navbtn.active{box-shadow:2px 2px 0 var(--nb-line)}.sidebar nav{padding-bottom:4px}}
 }
+
+/* Chronos — repères de datation historique */
+.style-identity-grid,.style-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:12px 0}
+.style-definition,.style-guide-card{min-width:0;border:1.5px solid var(--nb-line);padding:16px;background:var(--nb-paper)}
+.style-definition{border-top:4px solid var(--nb-accent)}
+.style-definition h3,.style-guide-card h3{margin:0 0 6px;font-size:1.13rem;line-height:1.3}
+.style-definition p{margin:0;color:var(--nb-muted)}
+.style-notice{margin:12px 0 0}
+.style-guide-card{display:flex;flex-direction:column;gap:12px}
+.style-guide-card p{margin:0;line-height:1.45}
+.style-card-top{border-bottom:1px solid var(--nb-divider);padding-bottom:10px}
+.style-start{display:inline-block;background:var(--nb-accent);color:#fff;font-size:.76rem;font-weight:800;letter-spacing:.025em;padding:3px 8px;margin-bottom:9px}
+.style-example{margin-top:auto;padding:10px;background:var(--nb-tint);border-left:3px solid var(--nb-accent);overflow-wrap:anywhere}
+.style-example .note{display:block;margin:0 0 4px;font-size:.78rem}
+.style-guide-card button{align-self:flex-start;max-width:100%;white-space:normal}
+.style-result-title{font-weight:800;margin:20px 0 8px}
+.style-compare-list{border:1.5px solid var(--nb-line)}
+.style-compare-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) auto;gap:12px;align-items:center;padding:11px 13px;border-bottom:1px solid var(--nb-divider)}
+.style-compare-row:last-child{border-bottom:0}
+.style-compare-row .note{display:block;margin:2px 0;font-size:.82rem}
+.style-compare-value{min-width:0;overflow-wrap:anywhere}
+.style-compare-value strong{display:block;color:var(--nb-ink)}
+.style-compare-value .badge{margin-top:5px}
+.style-glossary{margin:0}
+.style-glossary>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:18px;padding:13px 0;border-bottom:1px solid var(--nb-divider)}
+.style-glossary>div:last-child{border-bottom:0}
+.style-glossary dt{font-weight:800}
+.style-glossary dd{margin:0;color:var(--nb-muted)}
+.style-local-date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.style-local-date>div{border:1.5px solid var(--nb-line);border-left:4px solid var(--nb-accent);padding:12px;background:var(--nb-tint)}
+.style-local-date .note{display:block;margin:0 0 4px}
+.style-local-date strong{font-size:clamp(1rem,3vw,1.5rem)}
+@media(max-width:600px){
+ .style-identity-grid,.style-card-grid{gap:10px}
+ .style-compare-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px}
+ .style-compare-row>div:last-child{grid-column:1/-1}
+ .style-compare-row button{font-size:.84rem;padding:6px 10px}
+ .style-glossary>div{grid-template-columns:1fr;gap:5px}
+ .style-local-date>div{padding:9px}
+}
+
+/* V3.2 : navigation compacte, outils regroupés et références repliables. */
+.tool-selector{max-width:460px;margin:0 0 16px}
+.tool-selector .field select{font-weight:750}
+.tool-fold{border:1.5px solid var(--nb-line);background:var(--nb-paper);box-shadow:var(--nb-shadow);margin:14px 0}
+.tool-fold>summary{cursor:pointer;padding:14px 16px;font-weight:800;line-height:1.4}
+.tool-fold[open]>summary{border-bottom:1px solid var(--nb-divider)}
+.fold-body{padding:14px;min-width:0}
+.fold-body>.panel{box-shadow:none;margin:0 0 12px}
+.fold-body>.panel:last-child{margin-bottom:0}
+.reading-hint{margin:14px 0 7px;padding:10px 12px;border-left:3px solid var(--nb-accent);background:var(--nb-tint);line-height:1.6;font-size:.88rem}
+.reading-examples{margin:8px 0;gap:7px}
+.reading-examples .secondary{font-size:.84rem;min-height:36px;padding:6px 9px}
+.utility-nav{margin-top:8px;padding:7px 4px;min-height:32px;font-size:.83rem}
+#shift-value[hidden]{display:none}
+@media(max-width:700px){
+ .tool-selector{max-width:none}
+ .fold-body{padding:9px}
+ .tool-fold>summary{padding:12px}
+ .sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible}
+ .sidebar nav .navbtn{justify-content:center;flex-direction:column;gap:2px;white-space:normal;text-align:center;padding:7px 2px;line-height:1.15;font-size:.75rem;min-width:0}
+ .sidebar nav .navbtn .sym{font-size:1rem}
+ .sidebar .side-foot{display:none}
+}
