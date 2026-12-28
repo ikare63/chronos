@@ -1,4 +1,4 @@
-CHRONOS 2.0 — Outils de chronologie
+CHRONOS 3.0 — Outils de chronologie
 ======================================
 Application web statique, sans dépendance, conçue pour smartphone, tablette
 (portrait et paysage) et ordinateur. Les calculs se font sur l'appareil.
@@ -59,3 +59,16 @@ NOUVEAUTÉS V2 — CHRONOS
   Calendarium existante. Si l'application v1 est déjà publiée, déposez les
   fichiers v2 dans le même dépôt pour mettre à jour le site ; faites d'abord
   une sauvegarde JSON. Rechargez si nécessaire, ou réinstallez l'icône PWA.
+
+NOUVEAUTÉS V3
+- Un seul convertisseur : choix du calendrier de départ, saisie jour/mois/année,
+  choix du calendrier d’arrivée ; résultat automatique, sans bouton de calcul.
+- Calendriers grégorien, julien et républicain ; inversion de la conversion,
+  copie de la date, jour de semaine, sauvegarde facultative.
+- Mode historique France (julien/grégorien) accessible dans les options avancées.
+  Les dates supprimées lors de la réforme de 1582 restent invalides.
+- Repères sur les réformes en France, dans les États pontificaux, en Espagne,
+  au Portugal, en Grande-Bretagne et en Russie : sources et exemple d’octobre 1917.
+- Tous les autres outils et le format JSON de sauvegarde sont conservés.
+  Pour mettre à jour : sauvegardez d’abord, puis remplacez les fichiers du même
+  dépôt et rechargez en ligne pour permettre le renouvellement du cache.

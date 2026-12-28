@@ -7,3 +7,35 @@
 [hidden]{display:none!important}
 :root{--accent:#76502c;--ink:#302c26;--muted:#786b59;--cream:#f6f1e8;--paper:#fffdf8;--line:#e4dace;--gold:#ab8754}.sidebar{background:#523928}.brand small{color:#e8d9c7}.side-foot{color:#e8d9c7}.primary:hover{background:#573b22}.tile strong{color:var(--accent)}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.result{border-left:4px solid #b78a54;background:#f9f4e9;border-radius:10px;padding:17px;margin-top:16px}.result h3{font:500 27px Georgia,serif;margin:0 0 7px}.result p{margin:8px 0;line-height:1.55}.result .detail-grid{margin-top:14px}.date-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.date-card{background:var(--paper);padding:14px;border:1px solid var(--line);border-radius:8px}.date-card strong{display:block;font:500 21px Georgia,serif;margin-top:8px;line-height:1.3}.date-card small{color:var(--muted)}.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-days span{font-size:13px;text-align:center;padding:9px 2px;color:var(--muted)}.day{min-width:0;background:#fff;border:1px solid var(--line);border-radius:7px;min-height:42px;padding:5px;color:var(--ink)}.day:hover{border-color:var(--accent)}.day.current{background:#76502c;color:#fff}.hero-result{font:500 30px Georgia,serif;color:var(--accent);line-height:1.2}.plain{color:var(--accent)}.entry-main .code{color:var(--accent)}.badge.ok{background:#e8dfce;color:#654929}.source-list{padding-left:20px;line-height:1.7}.source-list a{text-decoration:underline;overflow-wrap:anywhere}@media(max-width:700px){.form-grid.three{grid-template-columns:1fr}.calendar-days{gap:3px}.calendar-days span{font-size:11px}}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.month-nav h2{margin:0;text-transform:capitalize;text-align:center}.calendar-days .day{font-size:15px;min-height:54px}.calendar-days .day:hover{background:#f2e8d8}.calendar-days span{min-height:40px}@media(max-width:700px){.month-nav h2{font-size:20px}.month-nav button{padding:9px 7px;font-size:11px}.calendar-days .day{min-height:45px;padding:4px}}
+
+/* V3 — convertisseur unique, compact et tactile. */
+.converter{max-width:720px;padding:clamp(18px,4vw,36px);margin:0 auto 20px}
+.converter .conversion-block{display:grid;gap:14px}
+.converter h2{font:500 24px/1.2 Georgia,serif;margin:0;color:var(--ink)}
+.converter .field{font-size:13px;font-weight:600;gap:7px}
+.converter .field input,.converter .field select{background:#f8f4ec;border-color:#cfc0ac;font-size:17px;font-weight:600;min-height:54px;border-radius:10px;padding:12px}
+.converter .conversion-fields{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.65fr) minmax(0,1.1fr);gap:10px}
+.reverse-line{display:flex;align-items:center;justify-content:center;position:relative;margin:24px 0}
+.reverse-line::before{content:"";height:1px;background:var(--line);position:absolute;left:0;right:0}
+.reverse-button{position:relative;min-height:44px;background:var(--paper);font-size:13px;gap:9px}
+.reverse-button span{font-size:20px;line-height:1}
+.live-result{border:1px solid #d5c6ad;border-radius:12px;background:#f3ebdc;padding:clamp(15px,3vw,24px)}
+.result-weekday{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:6px}
+.result-date{display:block;font:500 clamp(26px,4vw,38px)/1.15 Georgia,serif;color:#654321;overflow-wrap:anywhere}
+.live-result p{font-size:15px;line-height:1.55;margin:14px 0;color:var(--ink)}
+.live-result .note{font-size:13px;color:var(--muted)}
+.live-result .actions{margin-top:16px}
+.conversion-empty,.conversion-error{padding:18px;border:1px dashed #d6c6af;border-radius:10px;font-size:15px;line-height:1.55;color:var(--muted);background:#faf7f0}
+.conversion-error{background:#faf1e8;border:1px solid #c79779;color:#893f26}
+.converter-advanced{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.converter-advanced summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:650;min-height:36px}
+.converter-advanced h3{font-size:16px;margin:20px 0 10px}
+.conversion-check{font-size:14px;line-height:1.4;margin-top:8px;font-weight:600}
+.history-list{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.history-list article{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px;border-bottom:1px solid var(--line)}
+.history-list article:last-child{border-bottom:0}
+.history-list article span{display:block;color:var(--muted);font-size:12px;margin:4px 0 0}
+.history-list article a{text-decoration:underline;font-size:12px}
+@media(min-width:701px){.converter{margin-left:0}}
+@media(max-width:500px){.converter .conversion-fields{grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr) minmax(0,.9fr);gap:7px}.converter .field input,.converter .field select{font-size:16px;padding:10px 6px}.history-list article{grid-template-columns:1fr auto}.history-list article div:nth-child(2){grid-row:2}.history-list article a{grid-column:2;grid-row:1/3}.converter{padding:16px}.reverse-line{margin:21px 0}}
+@media(max-width:340px){.converter .conversion-fields{grid-template-columns:1fr 1.7fr}.converter .conversion-fields .field:last-child{grid-column:1/-1}}
